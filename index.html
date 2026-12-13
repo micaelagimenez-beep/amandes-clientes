@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AMANDES · Pastelería Artesanal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%233b4d20'/%3E%3Cg fill='none' stroke='%23fffbe8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='18' cy='27' rx='10' ry='2.8'/%3E%3Cpath d='M10 24V17.5C10 16.4 10.9 15.5 12 15.5H24C25.1 15.5 26 16.4 26 17.5V24'/%3E%3Cpath d='M18 15.5V11'/%3E%3Ccircle cx='18' cy='9.5' r='1.5' fill='%23fffbe8'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="mobile-header">
+    <div class="brand-row">
+      <div class="brand-info">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="18" cy="27" rx="11" ry="3"/>
+          <path d="M10 24V17.5C10 16.4 10.9 15.5 12 15.5H24C25.1 15.5 26 16.4 26 17.5V24"/>
+          <path d="M18 15.5V11"/>
+          <circle cx="18" cy="9.5" r="1.5" fill="currentColor"/>
+        </svg>
+        <div>
+          <h1>AMANDES</h1>
+          <span>Pastelería Artesanal a Pedido</span>
+        </div>
+      </div>
+      <a id="header-wa-btn" href="#" target="_blank" rel="noopener" class="btn-wa-pill" title="Consultar por WhatsApp">
+        💬 WhatsApp
+      </a>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="client-search" placeholder="Buscar torta, tarta, budín, shots..." aria-label="Buscar producto" />
+    </div>
+
+    <nav class="cat-tabs-scroll" id="category-tabs" aria-label="Categorías">
+      <button type="button" class="cat-tab active" data-cat="tortas">🎂 Tortas</button>
+      <button type="button" class="cat-tab" data-cat="tartas">🥧 Tartas</button>
+      <button type="button" class="cat-tab" data-cat="budines">🍞 Budines</button>
+      <button type="button" class="cat-tab" data-cat="candybar">🍭 Candy Bar</button>
+      <button type="button" class="cat-tab" data-cat="bocaditos">🧁 Bocaditos</button>
+      <button type="button" class="cat-tab" data-cat="alfajorcitos">🍪 Alfajorcitos</button>
+      <button type="button" class="cat-tab" data-cat="cookies">🎨 Cookies</button>
+      <button type="button" class="cat-tab" data-cat="muffins">🧁 Muffins</button>
+      <button type="button" class="cat-tab" data-cat="shots">🍨 Shots</button>
+    </nav>
+  </header>
+
+  <main class="mobile-container">
+    <div class="info-banner">
+      ⏳ Elaboración artesanal a pedido · Retiro con <strong>mínimo 7 días de anticipación</strong>.
+    </div>
+
+    <section id="products-list" class="products-stack"></section>
+  </main>
+
+  <!-- BARRA INFERIOR FIJA DEL CARRITO -->
+  <div id="bottom-cart-bar" class="bottom-cart-bar hidden">
+    <div class="cart-summary-info">
+      <span id="cart-count-label">0 productos</span>
+      <strong id="cart-total-label">$0</strong>
+    </div>
+    <button type="button" id="open-cart-btn" class="btn-primary-mobile">Ver Pedido →</button>
+  </div>
+
+  <!-- MODAL 1: PERSONALIZAR PRODUCTO (Sabores, Rellenos, Cantidad) -->
+  <div id="product-modal" class="modal-sheet hidden">
+    <div class="modal-backdrop" id="close-product-backdrop"></div>
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="pm-title">Producto</h3>
+          <p id="pm-desc" class="pm-desc"></p>
+        </div>
+        <button type="button" id="close-product-btn" class="btn-close-x">✕</button>
+      </div>
+
+      <div id="pm-dynamic-options" class="pm-options-area"></div>
+
+      <div class="form-group">
+        <label for="pm-notes">Aclaraciones o dedicatoria (opcional):</label>
+        <input type="text" id="pm-notes" placeholder="Ej: Feliz cumple Sofía, sin nuez..." />
+      </div>
+
+      <div class="qty-price-row">
+        <div class="qty-stepper">
+          <button type="button" id="pm-qty-minus">−</button>
+          <span id="pm-qty-val">1</span>
+          <button type="button" id="pm-qty-plus">+</button>
+        </div>
+        <div class="pm-unit-total">
+          <span>Subtotal:</span>
+          <strong id="pm-subtotal">$0</strong>
+        </div>
+      </div>
+
+      <button type="button" id="pm-add-to-cart" class="btn-primary-mobile full-width">Agregar al Pedido</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CARRITO Y PAGO (Aquí aparece el retiro 7 días y turnos) -->
+  <div id="checkout-modal" class="modal-sheet hidden">
+    <div class="modal-backdrop" id="close-checkout-backdrop"></div>
+    <div class="sheet-card sheet-tall">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="checkout-step-title">Tu Pedido</h3>
+        <button type="button" id="close-checkout-btn" class="btn-close-x">✕</button>
+      </div>
+
+      <!-- PASO A: Resumen del carrito -->
+      <div id="cart-review-step">
+        <div id="cart-items-list" class="cart-items-stack"></div>
+        <div class="cart-total-box">
+          <span>Total a Pagar</span>
+          <strong id="review-total-amount">$0</strong>
+        </div>
+        <button type="button" id="go-to-payment-btn" class="btn-primary-mobile full-width">
+          Finalizar Pedido e Ir a Pagar →
+        </button>
+      </div>
+
+      <!-- PASO B: Retiro (7 días), Turnos, Pago y Contacto -->
+      <form id="checkout-payment-form" class="hidden">
+        <div class="pickup-notice">
+          📅 Seleccioná tu fecha de retiro (<strong>hasta/mínimo 7 días de antelación</strong>) y el turno.
+        </div>
+
+        <div class="form-group">
+          <label for="cli-date">Día de Retiro:</label>
+          <input type="date" id="cli-date" required />
+          <small id="cli-date-hint" class="field-hint"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="cli-slot">Turno de Retiro:</label>
+          <select id="cli-slot" required>
+            <option value="MAÑANA (10 a 13 hs)">Mañana (10 a 13 hs)</option>
+            <option value="TARDE (17 a 20 hs)">Tarde (17 a 20 hs)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cli-name">Tu Nombre y Apellido:</label>
+          <input type="text" id="cli-name" required placeholder="Ej: Martina López" />
+        </div>
+
+        <div class="form-group">
+          <label for="cli-phone">Tu Teléfono / WhatsApp:</label>
+          <input type="tel" id="cli-phone" required placeholder="Ej: 2215551234" />
+        </div>
+
+        <div class="form-group">
+          <label for="cli-payment">Forma de Pago:</label>
+          <select id="cli-payment" required>
+            <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+            <option value="Efectivo">Efectivo al retirar</option>
+          </select>
+        </div>
+
+        <div id="transfer-info-box" class="transfer-box">
+          <p><strong>Datos para Transferencia:</strong></p>
+          <p>Alias: <strong id="amandes-alias-text">AMANDES.PASTELERIA</strong></p>
+          <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+            <label for="cli-receipt">Adjuntar comprobante (opcional):</label>
+            <input type="file" id="cli-receipt" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="contact-friend-box">
+          <span>¿Tenés dudas sobre tu pedido?</span>
+          <a id="checkout-wa-link" href="#" target="_blank" rel="noopener" class="btn-wa-outline">
+            📲 Escribirle por WhatsApp a Amandes
+          </a>
+        </div>
+
+        <div class="cart-total-box">
+          <span>Total Final</span>
+          <strong id="final-pay-amount">$0</strong>
+        </div>
+
+        <div class="checkout-actions-row">
+          <button type="button" id="back-to-cart-btn" class="btn-secondary-mobile">← Volver</button>
+          <button type="submit" id="confirm-pay-btn" class="btn-primary-mobile">Confirmar y Enviar Pedido</button>
+        </div>
+      </form>
+
+      <!-- PASO C: Confirmación exitosa -->
+      <div id="checkout-success-step" class="hidden success-box">
+        <div class="success-icon">✅</div>
+        <h3>¡Pedido Enviado a AMANDES!</h3>
+        <p id="success-order-summary"></p>
+        <a id="success-wa-btn" href="#" target="_blank" rel="noopener" class="btn-wa-solid full-width">
+          💬 Avisar por WhatsApp ahora
+        </a>
+        <button type="button" id="new-order-btn" class="btn-secondary-mobile full-width" style="margin-top:10px;">
+          Hacer otro pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
